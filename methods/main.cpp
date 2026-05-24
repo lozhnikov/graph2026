@@ -11,8 +11,6 @@
 #include <nlohmann/json.hpp>
 #include "methods.hpp"
 
-
-
 int main(int argc, char* argv[]) {
   // Порт по-умолчанию.
   int port = 8080;
@@ -35,8 +33,16 @@ int main(int argc, char* argv[]) {
   });
 
   /* Сюда нужно вставить обработчик post запроса для алгоритма. */
+    svr.Post("/MinCostFlow", [&](const httplib::Request& req,
+                                        httplib::Response& res) {
+    nlohmann::json input = nlohmann::json::parse(req.body);
+    nlohmann::json output;
 
+    if (graph::MinCostFlowAlg(input, &output) < 0)
+      res.status = 400;
 
+    res.set_content(output.dump(), "application/json");
+  });
 
   /* Конец вставки. */
 
