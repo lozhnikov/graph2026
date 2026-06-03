@@ -1,8 +1,13 @@
 /*!
-@page dijkstra Алгоритм Дейкстры
 
-Алгоритм Дейкстры находит кратчайшие расстояния от заданной вершины
-до всех остальных во взвешенном графе с неотрицательными весами рёбер.
+@file algorithms.dox
+@author Mikhail Lozhnikov
 
-Сложность: O(V² + E).
+@page algorithms Алгоритмы
+
+Список реализованных алгоритмов:
+
+- \subpage breadth_first_traversal
+- \subpage dijkstra
+
 */
