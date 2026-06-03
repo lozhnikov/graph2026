@@ -1,0 +1,43 @@
+/*!
+
+@file dijkstra.dox
+@author Glotov Mikhail
+
+@page dijkstra Алгоритм Дейкстры
+
+@section dijkstra_algo Описание алгоритма
+
+Алгоритм Дейкстры находит кратчайшие расстояния от заданной вершины
+до всех остальных вершин во взвешенном графе с неотрицательными весами
+рёбер.
+
+Время работы алгоритма: O(V^2 + E).
+
+@section dijkstra_example Пример использования
+
+POST /Dijkstra
+
+{
+  "graph_type": "WeightedGraph",
+  "weight_type": "int",
+  "vertices": [0, 1, 2, 3],
+  "start": 0,
+  "edges": [
+    {"from": 0, "to": 1, "weight": 10},
+    {"from": 0, "to": 2, "weight": 3},
+    {"from": 2, "to": 1, "weight": 1}
+  ]
+}
+
+Реализовано в функции graph::Dijkstra().
+
+*/
+
+/*!
+@fn graph::Dijkstra(const GraphType& graph, size_t start,
+                    std::vector<int>* distances, std::vector<int>* parents)
+
+Функция реализует алгоритм Дейкстры.
+
+Сложность: O(V^2 + E).
+*/
