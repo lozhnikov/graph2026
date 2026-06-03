@@ -1,10 +1,3 @@
-/**
- * @file methods/main.cpp
- * @author Mikhail Lozhnikov
- *
- * Файл с функцией main() для серверной части программы.
- */
-
 #include <httplib.h>
 #include <iostream>
 #include <cstdio>
