@@ -1,13 +1,9 @@
 /*!
 
-@file algorithms.dox
-@author Mikhail Lozhnikov
-
 @page algorithms Алгоритмы
 
 Список реализованных алгоритмов:
 
-- \subpage breadth_first_traversal
 - \subpage dijkstra
 
 */
