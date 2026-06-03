@@ -1,39 +1,28 @@
 /**
- * @file methods/main.cpp
+ * @file methods/methods.hpp
  * @author Mikhail Lozhnikov
  *
- * Серверная часть приложения.
+ * Объявления функций для серверной части алгоритмов. Эти функции должны
+ * считать JSON, который прислал клиент, выполнить алгоритм и отправить клиенту
+ * JSON с результатом работы алгоритма.
  */
 
-#include <httplib.h>
+#ifndef METHODS_METHODS_HPP_
+#define METHODS_METHODS_HPP_
+
 #include <nlohmann/json.hpp>
-#include "methods.hpp"
 
-int main(int argc, char* argv[]) {
-  httplib::Server svr;
+namespace graph {
 
-  svr.Post("/BreadthFirstTraversal", [&](const httplib::Request& req,
-      httplib::Response& res) {
-    nlohmann::json input = nlohmann::json::parse(req.body);
-    nlohmann::json output;
+/* Сюда нужно вставить объявление серверной части алгоритма. */
 
-    if (graph::BreadthFirstTraversalMethod(input, &output) < 0)
-      res.status = 400;
+int BreadthFirstTraversalMethod(const nlohmann::json& input,
+    nlohmann::json* output);
 
-    res.set_content(output.dump(), "application/json");
-  });
+int DijkstraMethod(const nlohmann::json& input, nlohmann::json* output);
 
-  svr.Post("/Dijkstra", [&](const httplib::Request& req, httplib::Response& res) {
-    nlohmann::json input = nlohmann::json::parse(req.body);
-    nlohmann::json output;
+/* Конец вставки. */
 
-    if (graph::DijkstraMethod(input, &output) < 0)
-      res.status = 400;
+}  // namespace graph
 
-    res.set_content(output.dump(), "application/json");
-  });
-
-  svr.listen("localhost", 8080);
-
-  return 0;
-}
+#endif  // METHODS_METHODS_HPP_
