@@ -10,30 +10,10 @@
 
 #include <httplib.h>
 
-/**
- * @brief Набор тестов для класса graph::Graph.
- */
 void TestGraph();
-
-/**
- * @brief Набор тестов для класса graph::OrientedGraph.
- */
 void TestOrientedGraph();
-
-/**
- * @brief Набор тестов для класса graph::WeightedGraph.
- */
 void TestWeightedGraph();
-
-/**
- * @brief Набор тестов для функции graph::WeightedOrientedGraph().
- */
 void TestWeightedOrientedGraph();
-
-/* Сюда нужно добавить объявления тестовых функций. */
-
-
-
-/* Конец вставки. */
+void TestDijkstra(httplib::Client* cli);
 
 #endif  // TESTS_TEST_HPP_
