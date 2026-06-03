@@ -1,10 +1,3 @@
-/**
- * @file include/dijkstra.hpp
- * @author Glotov Mikhail
- *
- * Алгоритм Дейкстры поиска кратчайших путей.
- */
-
 #ifndef INCLUDE_DIJKSTRA_HPP_
 #define INCLUDE_DIJKSTRA_HPP_
 
@@ -62,4 +55,4 @@ inline std::vector<size_t> RestorePath(const std::vector<int>& parents,
 
 }  // namespace graph
 
-#endif  // INCLUDE_DIJKSTRA_HPP_
+#endif
