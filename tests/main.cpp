@@ -1,10 +1,3 @@
-/**
- * @file tests/main.cpp
- * @author Mikhail Lozhnikov
- *
- * Файл с функцией main() для клиентской части программы (набора тестов).
- */
-
 #include <httplib.h>
 #include <string>
 #include <cstdio>
