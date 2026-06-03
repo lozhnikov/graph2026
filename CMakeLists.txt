@@ -88,7 +88,7 @@ if (NOT NLOHMANN_JSON_INCLUDE_DIR)
   else ()
     list(GET NLOHMANN_JSON_DOWNLOAD_STATUS_LIST 1 NLOHMANN_JSON_DOWNLOAD_ERROR)
     message(FATAL_ERROR
-        "Could not download httplib! Error code ${NLOHMANN_JSON_DOWNLOAD_STATUS}: ${NLOHMANN_JSON_DOWNLOAD_ERROR}!"
+        "Could not download nlohmann json! Error code ${NLOHMANN_JSON_DOWNLOAD_STATUS}: ${NLOHMANN_JSON_DOWNLOAD_ERROR}!"
         "  Error log: ${NLOHMANN_JSON_DOWNLOAD_LOG}")
   endif ()
 else ()
@@ -102,44 +102,37 @@ endif ()
 include_directories(${GRAPH_INCLUDE_DIRS})
 
 ####################################################################
-#    Исходные файлы серверной части. Сюда нужно добавить файлы
-#    - include/my_algorithm_name.hpp
-#    - methods/my_algorithm_name_method.cpp
+#    Исходные файлы серверной части.
 ####################################################################
 
 add_executable(
   graph_server
+  include/dijkstra.hpp
   include/graph.hpp
   include/iterators.hpp
   include/oriented_graph.hpp
   include/weighted_graph.hpp
   include/weighted_oriented_graph.hpp
+  methods/dijkstra_method.cpp
   methods/main.cpp
   methods/methods.hpp
 )
-
-####################################################################
-#    Конец вставки
-####################################################################
-
-
 
 target_link_libraries(graph_server ${GRAPH_LIBS})
 
 ####################################################################
 #    Исходные файлы клиентской части (набор тестов).
-#    Сюда нужно добавить файлы
-#    - include/my_algorithm_name.hpp
-#    - tests/my_algorithm_name_test.cpp
 ####################################################################
 
 add_executable(
   graph_test
+  include/dijkstra.hpp
   include/graph.hpp
   include/iterators.hpp
   include/oriented_graph.hpp
   include/weighted_graph.hpp
   include/weighted_oriented_graph.hpp
+  tests/dijkstra_test.cpp
   tests/graph_test.cpp
   tests/io.hpp
   tests/main.cpp
@@ -150,12 +143,6 @@ add_executable(
   tests/weighted_graph_test.cpp
   tests/weighted_oriented_graph_test.cpp
 )
-
-#####################################################################
-#    Конец вставки
-####################################################################
-
-
 
 target_link_libraries(graph_test ${GRAPH_LIBS})
 
