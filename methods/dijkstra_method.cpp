@@ -1,10 +1,3 @@
-/**
- * @file dijkstra_method.cpp
- * @author Glotov Mikhail
- *
- * Серверная часть алгоритма Дейкстры.
- */
-
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
