@@ -1,10 +1,3 @@
-/**
- * @file dijkstra_test.cpp
- * @author Glotov Mikhail
- *
- * Тесты для алгоритма Дейкстры.
- */
-
 #include <httplib.h>
 #include <vector>
 #include <random>
