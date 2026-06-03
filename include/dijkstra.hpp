@@ -1,3 +1,10 @@
+/**
+ * @file dijkstra.hpp
+ * @author Glotov Mikhail
+ *
+ * @brief Алгоритм Дейкстры поиска кратчайших путей от заданной вершины.
+ */
+
 #ifndef INCLUDE_DIJKSTRA_HPP_
 #define INCLUDE_DIJKSTRA_HPP_
 
@@ -7,8 +14,18 @@
 
 namespace graph {
 
-constexpr int INF = std::numeric_limits<int>::max();
+const int INF = std::numeric_limits<int>::max();
 
+/**
+ * @brief Алгоритм Дейкстры.
+ *
+ * @param graph Граф (должен поддерживать Vertices() и Edges(v))
+ * @param start Стартовая вершина
+ * @param distances Выходной массив расстояний
+ * @param parents Выходной массив предков
+ *
+ * Сложность: O(n^2 + m)
+ */
 template<typename GraphType>
 void Dijkstra(const GraphType& graph, size_t start,
               std::vector<int>& distances,
@@ -18,6 +35,7 @@ void Dijkstra(const GraphType& graph, size_t start,
   parents.assign(n, -1);
   std::vector<char> visited(n, false);
   distances[start] = 0;
+
   for (size_t i = 0; i < n; ++i) {
     int v = -1;
     for (size_t j = 0; j < n; ++j) {
@@ -38,18 +56,33 @@ void Dijkstra(const GraphType& graph, size_t start,
   }
 }
 
+/**
+ * @brief Восстановление пути от start до target.
+ *
+ * @param parents Массив предков
+ * @param start Стартовая вершина
+ * @param target Целевая вершина
+ * @return Путь в виде вектора вершин
+ */
 inline std::vector<size_t> RestorePath(const std::vector<int>& parents,
                                         size_t start, size_t target) {
   std::vector<size_t> path;
-  if (start == target) return {start};
-  for (int v = target; v != -1 && (size_t)v != start; v = parents[v]) {
-    path.push_back(v);
+  if (start == target) {
+    path.push_back(start);
+    return path;
   }
-  if (path.empty() || parents[target] == -1) return {};
+  for (int v = static_cast<int>(target); v != -1 && static_cast<size_t>(v) != start;
+       v = parents[v]) {
+    path.push_back(static_cast<size_t>(v));
+  }
+  if (path.empty() || parents[target] == -1) {
+    return {};
+  }
   path.push_back(start);
   std::reverse(path.begin(), path.end());
   return path;
 }
 
-}
-#endif
+}  // namespace graph
+
+#endif  // INCLUDE_DIJKSTRA_HPP_
