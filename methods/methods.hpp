@@ -2,21 +2,17 @@
  * @file methods/methods.hpp
  * @author Mikhail Lozhnikov
  *
- * Объявления функий для серверной части алгоритмов. Эти функции должны
- * считать JSON, который прислал клиент, выполнить алгоритм и отправить клиенту
- * JSON с результатом работы алгоритма.
+ * Объявления функций для серверной части алгоритмов.
  */
 
 #ifndef METHODS_METHODS_HPP_
 #define METHODS_METHODS_HPP_
 
+#include <nlohmann/json.hpp>
+
 namespace graph {
 
-/* Сюда нужно вставить объявление серверной части алгоритма. */
-
-
-
-/* Конец вставки. */
+int DijkstraMethod(const nlohmann::json& input, nlohmann::json* output);
 
 }  // namespace graph
 
