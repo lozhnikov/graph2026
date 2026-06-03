@@ -1,23 +1,39 @@
 /**
- * @file methods/methods.hpp
+ * @file methods/main.cpp
  * @author Mikhail Lozhnikov
  *
- * Объявления функий для серверной части алгоритмов. Эти функции должны
- * считать JSON, который прислал клиент, выполнить алгоритм и отправить клиенту
- * JSON с результатом работы алгоритма.
+ * Серверная часть приложения.
  */
 
-#ifndef METHODS_METHODS_HPP_
-#define METHODS_METHODS_HPP_
+#include <httplib.h>
+#include <nlohmann/json.hpp>
+#include "methods.hpp"
 
-namespace graph {
+int main(int argc, char* argv[]) {
+  httplib::Server svr;
 
-/* Сюда нужно вставить объявление серверной части алгоритма. */
+  svr.Post("/BreadthFirstTraversal", [&](const httplib::Request& req,
+      httplib::Response& res) {
+    nlohmann::json input = nlohmann::json::parse(req.body);
+    nlohmann::json output;
 
+    if (graph::BreadthFirstTraversalMethod(input, &output) < 0)
+      res.status = 400;
 
+    res.set_content(output.dump(), "application/json");
+  });
 
-/* Конец вставки. */
+  svr.Post("/Dijkstra", [&](const httplib::Request& req, httplib::Response& res) {
+    nlohmann::json input = nlohmann::json::parse(req.body);
+    nlohmann::json output;
 
-}  // namespace graph
+    if (graph::DijkstraMethod(input, &output) < 0)
+      res.status = 400;
 
-#endif  // METHODS_METHODS_HPP_
+    res.set_content(output.dump(), "application/json");
+  });
+
+  svr.listen("localhost", 8080);
+
+  return 0;
+}
