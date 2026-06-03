@@ -101,10 +101,6 @@ endif ()
 
 include_directories(${GRAPH_INCLUDE_DIRS})
 
-####################################################################
-#    Исходные файлы серверной части.
-####################################################################
-
 add_executable(
   graph_server
   include/dijkstra.hpp
@@ -119,10 +115,6 @@ add_executable(
 )
 
 target_link_libraries(graph_server ${GRAPH_LIBS})
-
-####################################################################
-#    Исходные файлы клиентской части (набор тестов).
-####################################################################
 
 add_executable(
   graph_test
@@ -145,4 +137,3 @@ add_executable(
 )
 
 target_link_libraries(graph_test ${GRAPH_LIBS})
-
