@@ -1,3 +1,10 @@
+/**
+ * @file dijkstra_method.cpp
+ * @author Glotov Mikhail
+ *
+ * Серверная часть алгоритма Дейкстры.
+ */
+
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
@@ -11,47 +18,47 @@ using graph::INF;
 
 namespace graph {
 
-int DijkstraMethod(const nlohmann::json& input, nlohmann::json* output) {
+template<typename GraphType>
+int DijkstraMethodHelper(const nlohmann::json& input,
+                         nlohmann::json* output);
+
+int DijkstraMethod(const nlohmann::json& input,
+                   nlohmann::json* output) {
   std::string graphType = input.at("graph_type");
   if (graphType == "WeightedGraph") {
-    WeightedGraph<int> graph;
-    for (auto& v : input.at("vertices")) graph.AddVertex(v);
-    for (auto& e : input.at("edges")) {
-      graph.AddEdge(e.at("from"), e.at("to"), e.at("weight"));
-    }
-    size_t start = input.at("start");
-    std::vector<int> dist, parents;
-    Dijkstra(graph, start, dist, parents);
-    for (size_t i = 0; i < dist.size(); ++i) {
-      if (dist[i] == INF) {
-        (*output)["result"][i]["distance"] = -1;
-      } else {
-        (*output)["result"][i]["distance"] = dist[i];
-        (*output)["result"][i]["path"] = RestorePath(parents, start, i);
-      }
-    }
-    return 0;
-  }
-  else if (graphType == "WeightedOrientedGraph") {
-    WeightedOrientedGraph<int> graph;
-    for (auto& v : input.at("vertices")) graph.AddVertex(v);
-    for (auto& e : input.at("edges")) {
-      graph.AddEdge(e.at("from"), e.at("to"), e.at("weight"));
-    }
-    size_t start = input.at("start");
-    std::vector<int> dist, parents;
-    Dijkstra(graph, start, dist, parents);
-    for (size_t i = 0; i < dist.size(); ++i) {
-      if (dist[i] == INF) {
-        (*output)["result"][i]["distance"] = -1;
-      } else {
-        (*output)["result"][i]["distance"] = dist[i];
-        (*output)["result"][i]["path"] = RestorePath(parents, start, i);
-      }
-    }
-    return 0;
+    return DijkstraMethodHelper<WeightedGraph<int> >(input, output);
+  } else if (graphType == "WeightedOrientedGraph") {
+    return DijkstraMethodHelper<WeightedOrientedGraph<int> >(input,
+                                                             output);
   }
   return -1;
+}
+
+template<typename GraphType>
+int DijkstraMethodHelper(const nlohmann::json& input,
+                         nlohmann::json* output) {
+  GraphType graph;
+  for (const auto& vertex : input.at("vertices")) {
+    graph.AddVertex(vertex);
+  }
+  for (const auto& edge : input.at("edges")) {
+    graph.AddEdge(edge.at("from"), edge.at("to"), edge.at("weight"));
+  }
+  size_t start = input.at("start");
+  std::vector<int> distances, parents;
+  Dijkstra(graph, start, &distances, &parents);
+  nlohmann::json result;
+  for (size_t i = 0; i < distances.size(); ++i) {
+    if (distances[i] == INF) {
+      result[i]["distance"] = -1;
+      result[i]["path"] = nlohmann::json::array();
+    } else {
+      result[i]["distance"] = distances[i];
+      result[i]["path"] = RestorePath(parents, start, i);
+    }
+  }
+  (*output)["result"] = result;
+  return 0;
 }
 
 }  // namespace graph
