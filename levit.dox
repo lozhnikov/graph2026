@@ -1,0 +1,29 @@
+/*!
+
+@file levit.dox
+@author Anton
+
+@page levit Алгоритм Левита
+
+@section levit_algo Описание алгоритма
+
+
+Алгоритм реализован в функции graph::Levit().
+
+*/
+
+
+/*!
+@fn graph::Levit(const GraphType& graph, size_t source)
+
+Функция реализует алгоритм Левита, описанный в разделе
+@ref levit.
+
+Время работы
+\f$
+O(N \cdot M)
+\f$.
+
+На практике алгоритм работает за O(M log N).
+
+*/
