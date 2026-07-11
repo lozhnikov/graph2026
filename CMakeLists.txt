@@ -101,6 +101,10 @@ endif ()
 
 include_directories(${GRAPH_INCLUDE_DIRS})
 
+include_directories(${CMAKE_SOURCE_DIR}/include)
+include_directories(${CMAKE_SOURCE_DIR}/methods)
+include_directories(${CMAKE_SOURCE_DIR}/tests)
+
 ####################################################################
 #    Исходные файлы серверной части. Сюда нужно добавить файлы
 #    - include/my_algorithm_name.hpp
@@ -111,9 +115,11 @@ add_executable(
   graph_server
   include/graph.hpp
   include/iterators.hpp
+  include/levit.hpp
   include/oriented_graph.hpp
   include/weighted_graph.hpp
   include/weighted_oriented_graph.hpp
+  methods/levit_method.cpp
   methods/main.cpp
   methods/methods.hpp
 )
@@ -137,11 +143,13 @@ add_executable(
   graph_test
   include/graph.hpp
   include/iterators.hpp
+  include/levit.hpp
   include/oriented_graph.hpp
   include/weighted_graph.hpp
   include/weighted_oriented_graph.hpp
   tests/graph_test.cpp
   tests/io.hpp
+  tests/levit_test.cpp
   tests/main.cpp
   tests/oriented_graph_test.cpp
   tests/test.hpp
