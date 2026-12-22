@@ -32,6 +32,8 @@ void TestWeightedOrientedGraph();
 
 /* Сюда нужно добавить объявления тестовых функций. */
 
+void TestDijkstra(httplib::Client* cli);
+
 
 
 /* Конец вставки. */
