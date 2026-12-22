@@ -36,7 +36,23 @@ int main(int argc, char* argv[]) {
 
   /* Сюда нужно вставить обработчик post запроса для алгоритма. */
 
+  svr.Post("/Dijkstra", [&](const httplib::Request& req,
+      httplib::Response& res) {
+          nlohmann::json output;
 
+          try {
+              auto input = nlohmann::json::parse(req.body);
+
+              if (graph::DijkstraMethod(input, &output) < 0)
+                  res.status = 400;
+          }
+          catch (const std::exception& e) {
+              res.status = 400;
+              output["error"] = e.what();
+          }
+
+          res.set_content(output.dump(), "application/json");
+      });
 
   /* Конец вставки. */
 
